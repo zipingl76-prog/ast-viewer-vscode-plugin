@@ -1,0 +1,35 @@
+{
+  "name": "wren2-ast-viewer",
+  "displayName": "Wren2 AST Viewer",
+  "description": "Parse Wren2 source and inspect its AST in VS Code.",
+  "version": "0.2.1",
+  "publisher": "local",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:wren2", "onCommand:wren2.openAst"],
+  "contributes": {
+    "commands": [
+      { "command": "wren2.openAst", "title": "Wren2: Open AST Viewer", "icon": "$(symbol-method)" },
+      { "command": "wren2.refreshAst", "title": "Wren2: Refresh AST", "icon": "$(refresh)" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "wren2.openAst", "when": "resourceExtname == .wren2", "group": "navigation" }
+      ],
+      "editor/context": [
+        { "command": "wren2.openAst", "when": "resourceExtname == .wren2", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "Wren2 AST Viewer",
+      "properties": {
+        "wren2.javaCommand": { "type": "string", "default": "java", "description": "Java executable used by the AST bridge." },
+        "wren2.classpath": { "type": "string", "default": "", "description": "Classpath containing built Wren2 classes and the ANTLR runtime." }
+      }
+    },
+    "languages": [{ "id": "wren2", "extensions": [".wren2"] }]
+  },
+  "scripts": { "package": "vsce package" },
+  "devDependencies": { "@vscode/vsce": "^2.24.0" }
+}
